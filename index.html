@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday</title>
+<meta name="description" content="A little birthday surprise.">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<meta name="theme-color" content="#8e1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23b3152a' d='M50 88C10 58 6 38 14 24c9-15 29-13 36 3 7-16 27-18 36-3 8 14 4 34-36 64z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/pinyon-script.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/reenie-beanie.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<!-- 1. The timer -->
+<div id="gate" class="gate">
+  <i data-art="lily-pink" class="d g1"></i><i data-art="hib-cream" class="d g2"></i>
+  <i data-art="rose" class="d g3"></i><i data-art="lily-peach" class="d g4"></i>
+  <i data-art="doodles" class="d g5"></i>
+  <div class="gate-card">
+    <i data-art="bow" class="gate-bow"></i>
+    <div id="waiting" hidden>
+      <p class="hand" data-t="nickname"></p>
+      <h1>Something is <em>waiting</em> for you</h1>
+      <div class="clock" role="timer" aria-label="Time left until the birthday">
+        <div><b id="cd">00</b><span>days</span></div><div><b id="ch">00</b><span>hours</span></div>
+        <div><b id="cm">00</b><span>minutes</span></div><div><b id="cs">00</b><span>seconds</span></div>
+      </div>
+      <p class="hand small">It opens at <span data-t="time"></span>,<br><span data-t="date"></span>. No peeking!</p>
+      <button class="btn" id="waitMusic">Wait with music</button>
+    </div>
+    <div id="ready" hidden>
+      <p class="hand" data-t="date"></p>
+      <h1>It's your <em>day</em>, <span data-t="nickname"></span></h1>
+      <button class="heart-btn" id="start"><i data-art="heart"></i><span>tap me</span></button>
+      <p class="mini" id="mini" role="timer" hidden></p>
+      <p class="hand small">turn your sound up first</p>
+    </div>
+  </div>
+  <div id="big" class="big" aria-live="assertive"></div>
+</div>
+<div id="wipe" class="wipe" aria-hidden="true"><i data-art="heart-flat"></i></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<button id="mute" class="mute" aria-label="Pause music" hidden><i data-art="note"></i></button>
+
+<!-- 2. The site -->
+<main id="site" inert>
+  <section class="hero red">
+    <i data-art="hib-cream" class="d h1"></i><i data-art="lily-pink" class="d h2"></i>
+    <i data-art="hib-cream" class="d h3"></i><i data-art="rose" class="d h4"></i>
+    <i data-art="doodles" class="d h5"></i>
+    <div class="hero-in">
+      <button class="envelope" id="envelope" aria-label="Open the envelope">
+        <span class="env-back"></span>
+        <span class="env-card"><small>Happy Birthday</small><strong data-t="name"></strong><i data-art="bow"></i></span>
+        <span class="env-front"><i data-art="env-front"></i></span>
+        <span class="env-flap"><i data-art="env-flap"></i></span>
+        <span class="env-seal"><i data-art="heart"></i></span>
+      </button>
+      <span class="bubble b1">Happy Birthday!</span>
+      <span class="bubble b2">It's your day!</span>
+      <p class="script wishline">have the best year</p>
+      <p class="hand hint" id="heroHint">tap the envelope</p>
+    </div>
+  </section>
+
+  <section class="gingham music-sec">
+    <i data-art="lily-pink" class="d m1"></i><i data-art="lily-peach" class="d m2"></i>
+    <div class="sheet reveal">
+      <i data-art="heart" class="pin"></i>
+      <div class="film" id="film"></div>
+      <div class="player">
+        <button class="vinyl" id="vinyl" aria-label="Play or pause the song"><span class="label"><i data-art="heart"></i></span></button>
+        <div class="song-card">
+          <i data-art="bow"></i>
+          <p class="hand">now playing</p>
+          <h2 class="script" data-t="songTitle"></h2>
+          <p class="by" data-t="songBy"></p>
+          <div class="bar"><span id="bar"></span></div>
+          <button class="btn ghost" id="play">Pause</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="red cal-sec">
+    <i data-art="lily-pink" class="d c1"></i><i data-art="hib-cream" class="d c2"></i><i data-art="daisy" class="d c3"></i>
+    <div class="cal reveal">
+      <i data-art="heart" class="pin"></i>
+      <h2 class="script" data-t="month"></h2>
+      <div id="days" class="days"></div>
+      <p class="hand">the best day of the year</p>
+    </div>
+    <figure class="polaroid big reveal">
+      <img id="polaroid" alt="A favourite photo" loading="lazy">
+      <figcaption class="hand">birthday girl</figcaption>
+    </figure>
+  </section>
+
+  <section class="red pick-sec" id="pick">
+    <h2 class="title">Pick one, <em data-t="nickname"></em></h2>
+    <div class="picks">
+      <button data-open="letter" class="reveal"><i data-art="mini-env"></i><span class="hand">a letter</span></button>
+      <button data-open="booth" class="reveal"><span class="mini-strip" id="miniStrip"></span><span class="hand">your photos</span></button>
+      <button data-open="gift" class="reveal"><i data-art="bouquet"></i><span class="hand">a small gift</span></button>
+    </div>
+  </section>
+
+  <section class="gingham cake-sec">
+    <i data-art="hib-cream" class="d k1"></i><i data-art="rose" class="d k2"></i>
+    <div class="cake-card reveal">
+      <h2 class="title dark">Now make a <em>wish</em></h2>
+      <button id="cake" class="cake" aria-label="Blow out the candles"><i data-art="cake"></i></button>
+      <p class="hand" id="wish">close your eyes, then tap the candles</p>
+    </div>
+  </section>
+</main>
+
+<!-- 3. The three things she can open -->
+<dialog id="letter" class="room gingham" aria-label="A letter">
+  <button class="back script">Back</button>
+  <article class="paper">
+    <i data-art="heart" class="pin"></i>
+    <i data-art="bow" class="paper-bow"></i>
+    <div id="note"></div>
+    <i data-art="heart" class="note-heart"></i>
+  </article>
+  <button class="btn skip" id="skip">Show it all</button>
+</dialog>
+
+<dialog id="booth" class="room knit" aria-label="Your photos">
+  <button class="back script">Back</button>
+  <i data-art="lily-pink" class="d p1"></i><i data-art="lily-peach" class="d p2"></i>
+  <h2 class="title dark">Best of <em data-t="nickname"></em></h2>
+  <div class="slot"></div>
+  <div class="strip-wrap"><div class="strip" id="strip"></div></div>
+</dialog>
+
+<dialog id="gift" class="room red" aria-label="A small gift">
+  <button class="back script">Back</button>
+  <i data-art="lily-pink" class="d q1"></i><i data-art="lily-peach" class="d q2"></i>
+  <div class="tag" id="tag">
+    <i data-art="cat" class="cat"></i>
+    <p class="hand" id="ask">I got you something small.<br>Do you want it?</p>
+    <div class="yn"><button id="yes" aria-label="Yes"><i data-art="tick"></i></button><button id="no" aria-label="No"><i data-art="cross"></i></button></div>
+  </div>
+  <div class="bouquet-show" id="bouquetShow" hidden>
+    <i data-art="bouquet"></i>
+    <span class="bubble">these are for you</span>
+    <p class="hand">flowers that never dry,<br>so you can't forget to water them</p>
+  </div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="art.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
