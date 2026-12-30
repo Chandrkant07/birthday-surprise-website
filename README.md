@@ -4,7 +4,7 @@ A red and white scrapbook page for someone's birthday. It stays locked behind a 
 
 Plain HTML, CSS and JavaScript. Nothing to install and no build step.
 
-![The countdown and the opening screen](preview.png)
+![The countdown and the opening screen](screenshots/countdown.jpg)
 
 ## What's inside
 
@@ -19,6 +19,22 @@ Plain HTML, CSS and JavaScript. Nothing to install and no build step.
 - **Cake** with candles to blow out
 
 It works on phones and laptops, and shows less motion to people who ask their device for that.
+
+## Take a look
+
+**The opening:** crackers and the birthday card, the song on vinyl, and the calendar
+
+![The envelope open with crackers bursting, the vinyl record with the song card, and the calendar with the birthday circled](screenshots/opening.jpg)
+
+**Three things to open:** the menu, the handwritten letter, and the photo strip
+
+![The menu with a letter, photos and a gift, the handwritten letter on lined paper, and the photo booth strip](screenshots/letter-and-photos.jpg)
+
+**The ending:** the judging cat, the flowers, and the cake
+
+![A cat asking to try again after saying no, a bouquet of flowers, and a birthday cake with three candles](screenshots/gift-and-cake.jpg)
+
+The people in the pictures are placeholders. Your own photos go there.
 
 ## Make it yours
 
